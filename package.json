@@ -1,0 +1,73 @@
+{
+  "name": "jsx-branches",
+  "version": "0.1.0",
+  "description": "Common conditional components for React and Preact JSX/TSX",
+  "private": false,
+  "license": "SEE LICENSE IN LICENSE",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/types/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/types/index.d.ts"
+    },
+    "./preact": {
+      "import": "./dist/preact/index.mjs",
+      "require": "./dist/preact/index.js",
+      "types": "./dist/preact/types/index.d.ts"
+    }
+  },
+  "peerDependencies": {
+    "preact": "^10.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "preact": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build && tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json && cross-env PREACT_BUILD=1 vite build && tsc -p tsconfig.preact.build.json && tsc-alias -p tsconfig.preact.build.json && node -e \"const fs = require('node:fs'); const path = require('node:path'); const root = 'dist/preact/types'; const index = path.join(root, 'index.d.ts'); const source = fs.readFileSync(index, 'utf8'); const selfExport = /^export type \\\\{ ReactElement, ReactNode \\\\} from ['\\\\\\\"](?:\\\\.|react)['\\\\\\\"];$/m; const preactTypes = \\\"export type { ReactNode } from 'preact/compat';\\\\nexport type ReactElement<Props = unknown, Type = unknown> = import('preact').VNode<Props>;\\\"; if (!selfExport.test(source)) throw new Error('Expected Preact type export not found'); const files = fs.readdirSync(root, { recursive: true }); for (const file of files) { if (!file.endsWith('.d.ts')) continue; const declaration = path.join(root, file); const contents = fs.readFileSync(declaration, 'utf8').replace(selfExport, preactTypes).replace(/from ['\\\\\\\"]react['\\\\\\\"]/g, \\\"from 'preact/compat'\\\").replace(/import type \\\\{ ReactElement \\\\} from 'preact\\\\/compat';/g, \\\"import type { ReactElement } from '../../index.js';\\\"); fs.writeFileSync(declaration, contents); }\"",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "check": "biome ci .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "coverage:badge": "tsx src/shared/scripts/generate-coverage-badge.ts ./resources/coverage-badge.svg",
+    "test:watch": "vitest",
+    "docs": "typedoc",
+    "prepublishOnly": "npm test && npm run build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@testing-library/react": "^16.3.2",
+    "@types/jsdom": "^30.0.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "@vitejs/plugin-react": "^6.0.5",
+    "@vitest/coverage-v8": "^4.1.11",
+    "cross-env": "^10.1.0",
+    "jsdom": "^30.0.1",
+    "preact": "^10.29.2",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "tsc-alias": "^1.9.2",
+    "tsx": "^4.23.16",
+    "typedoc": "0.28.20",
+    "typedoc-plugin-markdown": "4.14.1",
+    "typescript": "6.0.2",
+    "vite": "^8.2.1",
+    "vitest": "^4.1.11"
+  }
+}

@@ -1,0 +1,140 @@
+# jsx-branches
+
+> JSX conditional-rendering components for React and Preact.
+
+Use this package when JSX needs readable conditional branches, null-safe value
+rendering, or ordered value matching. Keep ordinary single conditions as normal
+JavaScript when a component would add noise.
+
+## Imports
+
+- React: import from `jsx-branches`.
+- Preact: import from `jsx-branches/preact`.
+- Do not mix React and Preact imports in one component tree.
+- Package is framework-agnostic at runtime only through its separate entry
+  points. Choose the entry point matching the app.
+
+## API
+
+### `If`
+
+Boolean condition:
+
+```tsx
+<If condition={isReady}>
+  <ReadyView />
+</If>
+```
+
+False condition renders `null`. A true condition renders children.
+
+Null-safe value rendering:
+
+```tsx
+<If value={user}>
+  {(definedUser) => <p>{definedUser.name}</p>}
+</If>
+```
+
+`null` and `undefined` values render `null`. A non-null value requires a
+function child; passing ordinary content in value mode throws.
+
+Without `condition` or `value`, `If` renders children unconditionally.
+
+Ordered branches:
+
+```tsx
+<If>
+  <When condition={isLoading}>
+    <Spinner />
+  </When>
+  <ElseWhen condition={hasError}>
+    <ErrorMessage />
+  </ElseWhen>
+  <Else>
+    <Content />
+  </Else>
+</If>
+```
+
+Branch mode requires exactly one initial `When`, zero or more `ElseWhen`
+branches, and exactly one final `Else`. First true condition wins. Invalid
+branch compositions throw at render time. Do not mix branch components with
+ordinary children.
+
+### `Switch`
+
+Use `Case` for strict value matching (`Object.is`) and `DefaultCase` as optional
+fallback:
+
+```tsx
+<Switch value={status}>
+  <Case when="loading">Loading</Case>
+  <Case when="error">Failed</Case>
+  <DefaultCase>Ready</DefaultCase>
+</Switch>
+```
+
+Cases are checked in order; first match wins. Normal cases compare with
+`Object.is`. Without a match or default, `Switch` renders `null`. Invalid
+children or malformed case props throw at render time.
+
+For type-based matching, provide a type predicate in `when` and a render
+callback:
+
+```tsx
+<Switch value={result}>
+  <Case when={isSuccess}>
+    {(success) => <p>{success.data}</p>}
+  </Case>
+  <DefaultCase>Not successful</DefaultCase>
+</Switch>
+```
+
+The predicate must narrow the switch value to the callback's expected type.
+Prefer explicit TypeScript type predicates; do not use unsafe casts to silence
+type errors.
+
+## Clean usage rules
+
+- Use `If` for conditional rendering in React or Preact JSX. Do not put
+  conditions directly in rendered JSX with `&&`, ternaries, or equivalent
+  inline expressions.
+- Keep branch conditions and values in application state; components select
+  content, they do not manage state.
+- Keep branches declarative and short. Extract substantial UI into named
+  components.
+- `Else` is required in `If` branch mode. `DefaultCase` is optional in
+  `Switch`.
+- Keep `Case` values and branch order deliberate. First matching branch wins.
+- Use value mode only with nullable values and a function child.
+- Import only from the documented package entry points.
+- Preserve framework-specific JSX types: React apps use `jsx-branches`; Preact
+  apps use `jsx-branches/preact`.
+
+## Avoid
+
+- Do not write nested ternaries or deeply nested `If`/`Switch` trees. Prefer
+  ordered branches or extract a component.
+- Do not use inline conditional expressions in rendered JSX; use `If` instead.
+- Do not use `Switch` for boolean conditions or arbitrary predicate chains.
+  Use `If`, `When`, and `ElseWhen` for those.
+- Do not expect `Case` to use loose equality, object deep equality, or pattern
+  matching. Normal cases use `Object.is`.
+- Do not put unrelated elements inside `Switch`; children must be supported
+  `Case` or `DefaultCase` declarations.
+- Do not omit the render callback for a non-null `If value={...}`.
+- Do not mix `When`/`ElseWhen`/`Else` with ordinary children inside branch-mode
+  `If`.
+- Do not rely on an unmatched `Switch` or a false `If` to render placeholder
+  content; add an explicit fallback when needed.
+- Do not duplicate the package's branch selection with a second conditional
+  around the same content.
+- Do not add wrapper components, custom abstractions, or dependencies for one
+  conditional use.
+- Do not use `as`, non-null assertions, `@ts-ignore`, or `@ts-expect-error` to
+  bypass callback or predicate typing.
+
+## Reference
+
+See `README.md` for complete examples, API details, and development commands.

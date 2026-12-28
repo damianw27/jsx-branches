@@ -1,0 +1,73 @@
+name: Publish
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.31.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Verify tag matches package version
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          test "$GITHUB_REF_NAME" = "v$version"
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm run test:coverage
+
+      - run: pnpm run build
+
+      - name: Pack and inspect package
+        id: pack
+        run: |
+          tarball="$(pnpm pack --pack-destination "$RUNNER_TEMP")"
+          test -n "$tarball"
+          tar -tzf "$RUNNER_TEMP/$tarball"
+          echo "path=$RUNNER_TEMP/$tarball" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-package
+          path: ${{ steps.pack.outputs.path }}
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install npm with trusted publishing support
+        run: npm install --global npm@11.5.1
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-package
+          path: ${{ runner.temp }}/npm-package
+
+      # Requires npm package ownership and a trusted publisher configured for this
+      # repository, workflow file, and npm account. Repository files cannot verify setup.
+      - name: Publish tested package
+        run: npm publish "$RUNNER_TEMP/npm-package/"*.tgz --access public

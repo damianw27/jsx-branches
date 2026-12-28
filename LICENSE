@@ -1,0 +1,51 @@
+MIT License
+
+Copyright (c) 2026 Damian Wileński
+
+Additional condition — AI model training:
+
+The permission to use, copy, modify, merge, publish, distribute, sublicense, and/or
+sell copies of this software under the MIT License above does not include permission
+to use this software, in whole or in part, as training or fine-tuning data for any
+machine-learning model, including a large language model, unless every resulting
+model is released under an open-source license.
+
+For this condition, a model is released under an open-source license only when its
+model weights and the code and documentation reasonably necessary to use, study,
+modify, and redistribute it are publicly available under license terms permitting
+those activities. Merely providing access to a hosted model or API does not satisfy
+this condition.
+
+Additional condition — LLM repository access reporting:
+
+Before causing or permitting a large language model or other AI system to attempt
+to access, read, index, summarize, analyze, or otherwise process any part of this
+Software's source repository, the person or organization responsible for that
+attempt must email contact@damwil.com. The report must identify the person or
+organization directing or authorizing the access, the responsible operating
+organization if different, the AI system's name and version, its provider, the
+repository and files or scope involved, the purpose, and the planned date of
+access. If the individual directing the access cannot be identified, the report
+must identify the responsible organization and state that the individual's
+identity is unavailable. This reporting condition does not grant permission for
+use otherwise prohibited by this license.
+
+All other uses remain subject to the MIT License terms below.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

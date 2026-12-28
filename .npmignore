@@ -1,0 +1,9 @@
+*
+!dist/
+!dist/**
+!package.json
+!README.md
+!LICENSE
+!llms.txt
+!resources/
+!resources/coverage-badge.svg

@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.build.json",
+  "compilerOptions": {
+    "outDir": "./dist/preact/types",
+    "paths": {
+      "@/*": ["./src/*"],
+      "react": ["./src/shared/types/declarations/preact-react-shim.d.ts"]
+    }
+  }
+}
