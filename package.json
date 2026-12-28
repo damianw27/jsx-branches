@@ -1,6 +1,6 @@
 {
   "name": "jsx-branches",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Common conditional components for React and Preact JSX/TSX",
   "private": false,
   "license": "SEE LICENSE IN LICENSE",
